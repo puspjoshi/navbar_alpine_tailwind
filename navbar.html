@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="src/output.css" rel="stylesheet" />
+    <script defer src="https://unpkg.com/alpinejs" ></script>
+    <title>Nav bar using Tailwind and Alpine</title>
+</head>
+<body class="bg-amber-500">
+    <div class="navbar bg-blue-950 text-white p-10">
+        <div x-data="{ open: false, isMobile: false}" class="flex flex-col md:flex-row justify-between mx-auto max-w-7xl">
+            <!-- Mobile menu -->
+                <div class="absolute right-10 md:hidden">
+                    <button x-show="!open" @click="isMobile = !isMobile">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+
+                    </button>
+                    <button x-show="open" @click="isMobile = !isMobile">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+
+                    </button>
+                </div>
+            <!-- mobile menu end -->
+                <div class="text-4xl">
+                    Rubric
+                </div>
+                <div class="hidden md:block" x-transition>
+                    <ul class="flex gap-4 flex-col md:flex-row" x-ref="menu">
+                        <li>
+                            <a href="#">Home</a>
+                        </li>
+                        <li x-data="{subnav: false}">
+                            <a href="#" class="flex" @click="subnav = !subnav">
+                                <span>Products</span> 
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" class="size-6">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                    </svg>
+                                </span>
+                            </a>
+                            <ul x-show="subnav" x-transition:enter.duration.500ms x-transition:leave.duration.400ms class="relative md:absolute bg-amber-100 border-amber-100 text-blue-950  rounded-xl shadow-2xl" >
+                                <li class="border-blue-950 border-b py-5 px-5">
+                                    <a href="#">Product 1</a>
+                                </li>
+                                <li class="border-blue-950 border-b py-5 px-5">
+                                    <a href="#">Product 2</a>
+                                </li>
+                                <li class="border-blue-950 border-b py-5 px-5">
+                                    <a href="#">Product 3</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">About us</a>
+                        </li>
+                        <li>
+                            <a href="#">Contacts</a>
+                        </li>
+                        <li>
+                            <a href="#">Hire Me</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Mobile Menu -->
+                <div class="block md:hidden mt-5" x-show="isMobile" x-transition:enter.duration.500ms x-transition:leave.duration.400ms>
+                    <ul class="flex gap-4 flex-col md:flex-row" x-html="$refs.menu.innerHTML">
+                        
+                    </ul>
+                </div>
+                <!-- Mobile menu ends -->
+        </div>
+    </div>
+</body>
+</html>

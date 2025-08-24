@@ -1,0 +1,11 @@
+# Node dependencies
+node_modules/
+
+#other files
+index.html
+main.js
+navbar_old.html
+
+
+# Tailwind CSS build artifacts
+src/input.css
